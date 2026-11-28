@@ -18,6 +18,7 @@ const config = {
     "create-dates",
   ]),
   transformIgnorePatterns: [],
+  resolver: "<rootDir>/jest-resolver.cjs",
   coverageThreshold: {
     global: {
       branches: 98,
