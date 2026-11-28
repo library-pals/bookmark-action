@@ -36,7 +36,9 @@ export async function setImage(result) {
 
 async function isImagePathValid(path: string): Promise<boolean> {
   try {
-    const response = await fetch(path);
+    const response = await fetch(path, {
+      signal: AbortSignal.timeout(10_000),
+    });
     if (response.ok) {
       return true;
     } else {

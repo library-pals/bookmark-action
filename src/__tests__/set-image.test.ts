@@ -2,8 +2,10 @@ import pen15 from "./fixtures/pen15.json";
 import soup from "./fixtures/slow-cooker-soup.json";
 import { setImage } from "../set-image";
 import { warning, exportVariable } from "@actions/core";
+import fetch from "node-fetch";
 
 jest.mock("open-graph-scraper");
+jest.mock("node-fetch");
 jest.mock("fs", () => ({
   promises: {
     access: jest.fn(),
@@ -15,6 +17,12 @@ jest.mock("@actions/core", () => ({
 }));
 
 describe("setImage", () => {
+  beforeEach(() => {
+    (fetch as jest.MockedFunction<typeof fetch>).mockResolvedValue({
+      ok: true,
+    } as Response);
+  });
+
   test("set image without type", async () => {
     expect(await setImage(pen15)).toEqual("bookmark-pen15.jpg");
   });
@@ -53,6 +61,9 @@ describe("setImage", () => {
   });
 
   test("image is invalid", async () => {
+    (fetch as jest.MockedFunction<typeof fetch>).mockRejectedValueOnce(
+      new Error("Invalid URL")
+    );
     expect(
       await setImage({
         ogTitle: "Good soup",
@@ -86,6 +97,10 @@ describe("setImage", () => {
       2,
       "BookmarkImage",
       "https://chocolatecoveredkatie.com/wp-content/uploads/2018/07/Vegan-Banana-Chia-Pudding.jpg"
+    );
+    expect(fetch).toHaveBeenCalledWith(
+      "https://chocolatecoveredkatie.com/wp-content/uploads/2018/07/Vegan-Banana-Chia-Pudding.jpg",
+      { signal: expect.any(AbortSignal) }
     );
   });
 
