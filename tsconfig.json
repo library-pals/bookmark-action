@@ -3,6 +3,8 @@
     "target": "ESNext",
     "module": "NodeNext",
     "moduleResolution": "nodenext",
+    "rootDir": "./src",
+    "strict": false,
     "strictNullChecks": true,
     "allowSyntheticDefaultImports": true
   },

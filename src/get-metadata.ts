@@ -48,7 +48,9 @@ export async function getMetadata({
       ...additionalProperties,
     };
   } catch (error) {
-    throw new Error(`Error getting metadata for ${url}: ${error.result.error}`);
+    throw new Error(`Error getting metadata for ${url}: ${error.result.error}`, {
+      cause: error,
+    });
   }
 }
 
