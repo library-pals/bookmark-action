@@ -18,7 +18,19 @@ describe("checkWaybackStatus", () => {
 
     expect(result).toBeUndefined();
     expect(fetch).toHaveBeenCalledWith(
-      "https://archive.org/wayback/available?url=https://example.com"
+      "https://archive.org/wayback/available?url=https%3A%2F%2Fexample.com",
+      { signal: expect.any(AbortSignal) }
+    );
+  });
+
+  it("encodes URL query parameters", async () => {
+    (fetch as jest.MockedFunction<typeof fetch>).mockResolvedValueOnce({});
+
+    await checkWaybackStatus("https://example.com/page?one=1&two=2");
+
+    expect(fetch).toHaveBeenCalledWith(
+      "https://archive.org/wayback/available?url=https%3A%2F%2Fexample.com%2Fpage%3Fone%3D1%26two%3D2",
+      { signal: expect.any(AbortSignal) }
     );
   });
 
@@ -53,7 +65,8 @@ describe("checkWaybackStatus", () => {
       },
     });
     expect(fetch).toHaveBeenCalledWith(
-      "https://archive.org/wayback/available?url=https://example.com"
+      "https://archive.org/wayback/available?url=https%3A%2F%2Fexample.com",
+      { signal: expect.any(AbortSignal) }
     );
   });
 
