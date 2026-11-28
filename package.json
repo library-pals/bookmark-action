@@ -1,6 +1,6 @@
 {
   "name": "bookmark-action",
-  "version": "7.1.0",
+  "version": "8.0.0",
   "description": "Save website metadata to a JSON file.",
   "exports": "./dist/index.js",
   "type": "module",
