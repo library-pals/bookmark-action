@@ -142032,7 +142032,9 @@ async function setImage(result) {
 }
 async function isImagePathValid(path) {
     try {
-        const response = await fetch(path);
+        const response = await fetch(path, {
+            signal: AbortSignal.timeout(10_000),
+        });
         if (response.ok) {
             return true;
         }
@@ -142051,7 +142053,8 @@ async function isImagePathValid(path) {
 
 async function checkWaybackStatus(url) {
     try {
-        const response = await fetch(`https://archive.org/wayback/available?url=${url}`);
+        const params = new URLSearchParams({ url });
+        const response = await fetch(`https://archive.org/wayback/available?${params}`, { signal: AbortSignal.timeout(10_000) });
         return (await response.json());
     }
     catch (error) {
